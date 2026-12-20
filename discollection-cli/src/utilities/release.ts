@@ -1,10 +1,8 @@
 import logger from "../logger";
-import { Configuration, Release } from "../types";
+import { Configuration, Release, ReleaseFormat } from "../types";
 
 const lpRegex = /\bLP\b/;
 const albumRegex = /\bAlbum\b/;
-
-export type ReleaseFormat = "12" | "10" | "7";
 
 export function getReleasePrimaryArtist(release: Release): string | undefined {
   return release.basic_information.artists?.[0]?.name;

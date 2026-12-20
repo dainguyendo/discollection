@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => {
   const loadOrganizeDataFromDb = vi.fn(() => ({
     collection: [{ id: 1 }],
     overrides: { genre: { "1": "Rock" }, style: { "1": "Hard Rock" } },
-    dbConfig: { subgroup: ["Rock"], consolidate: { "Hard Rock": "Rock" } },
+    dbConfig: { subgroup: { "12": ["Rock"] }, consolidate: { "Hard Rock": "Rock" } },
   }));
 
   const buildOrganizedLibrary = vi.fn(() => ({ 12: { Rock: [] } }));
@@ -53,7 +53,7 @@ describe("organizeAction", () => {
 
     expect(mocks.loadOrganizeDataFromDb).toHaveBeenCalledTimes(1);
     expect(mocks.buildOrganizedLibrary).toHaveBeenCalledWith([{ id: 1 }], {
-      subgroup: ["Rock"],
+      subgroup: { "12": ["Rock"] },
       consolidate: { "Hard Rock": "Rock" },
       genre: { "1": "Rock" },
       style: { "1": "Hard Rock" },
@@ -69,7 +69,7 @@ describe("organizeAction", () => {
 
     mocks.readFileSync.mockReturnValueOnce(
       JSON.stringify({
-        subgroup: ["Electronic"],
+        subgroup: { "12": ["Electronic"] },
         consolidate: { Techno: "Electronic" },
       }),
     );
@@ -77,7 +77,7 @@ describe("organizeAction", () => {
     await organizeAction("./out.json", { config: "./config.json" });
 
     expect(mocks.buildOrganizedLibrary).toHaveBeenCalledWith([{ id: 1 }], {
-      subgroup: ["Electronic"],
+      subgroup: { "12": ["Electronic"] },
       consolidate: { Techno: "Electronic" },
       genre: { "1": "Rock" },
       style: { "1": "Hard Rock" },

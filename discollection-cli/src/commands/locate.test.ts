@@ -79,7 +79,7 @@ vi.mock("../utilities/organize", () => ({
   loadOrganizeDataFromDb: () => ({
     collection: [],
     overrides: { genre: {}, style: {} },
-    dbConfig: { subgroup: [], consolidate: {} },
+    dbConfig: { subgroup: {}, consolidate: {} },
   }),
   buildOrganizedLibrary: () => ({}),
 }));

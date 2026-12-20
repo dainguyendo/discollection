@@ -108,7 +108,10 @@ Used by `seed` (all keys) and `organize --config` (`subgroup`, `consolidate`):
 
 ```json
 {
-  "subgroup": ["Rock"],
+  "subgroup": {
+    "12": ["Electronic"],
+    "7": ["Rock"]
+  },
   "consolidate": {
     "Hard Rock": "Rock"
   },
@@ -124,5 +127,6 @@ Used by `seed` (all keys) and `organize --config` (`subgroup`, `consolidate`):
 Notes:
 
 - `genre` and `style` keys are Discogs release IDs as JSON strings.
+- `subgroup` maps vinyl formats (`12`, `10`, `7`) to genres whose releases should be organized by style. A legacy array (for example, `["Rock"]`) applies to all formats.
 - `seed` replaces existing override and config rows.
 - `release-override` uses Discogs genre/style guidelines to infer type: https://support.discogs.com/hc/en-us/articles/360005055213-Database-Guidelines-9-Genres-Styles

@@ -50,6 +50,9 @@ export type Pagination = {
   };
 };
 
+export type ReleaseFormat = "12" | "10" | "7";
+export type SubgroupConfiguration = Partial<Record<ReleaseFormat, Array<string>>> | Array<string>;
+
 /**
  * @link https://github.com/lionralfs/discogs-client/blob/77a139c3b3f025316c942f5c7ea97157f7bc75e3/lib/collection.ts#L35
  */
@@ -59,7 +62,7 @@ export type GetReleasesResponse = {
 };
 
 export type Configuration = {
-  subgroup: Array<string>;
+  subgroup: SubgroupConfiguration;
   consolidate?: Record<string, string>;
   genre: Record<string, string>;
   style: Record<string, string>;

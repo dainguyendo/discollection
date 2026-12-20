@@ -77,7 +77,7 @@ describe("seedAction", () => {
 
     mocks.readFileSync.mockReturnValueOnce(
       JSON.stringify({
-        subgroup: ["Rock"],
+        subgroup: { "12": ["Electronic"], "7": ["Rock"] },
         consolidate: { "Hard Rock": "Rock" },
         genre: { "100": "Rock" },
         style: { "200": "Hard Rock" },
@@ -100,15 +100,28 @@ describe("seedAction", () => {
     ]);
 
     expect(mocks.tx.insert).toHaveBeenCalledWith(mocks.schema.configSubgroups);
-    expect(mocks.insertValues).toHaveBeenCalledWith([{ genre: "Rock" }]);
+    expect(mocks.insertValues).toHaveBeenNthCalledWith(2, [
+      { format: "7", genre: "Rock" },
+      { format: "12", genre: "Electronic" },
+    ]);
 
     expect(mocks.tx.insert).toHaveBeenCalledWith(mocks.schema.configConsolidations);
     expect(mocks.insertValues).toHaveBeenCalledWith([{ style: "Hard Rock", value: "Rock" }]);
 
     expect(mocks.logger.info).toHaveBeenCalledWith("Seeded organize configuration", {
       releaseOverrides: 2,
-      subgroups: 1,
+      subgroups: 2,
       consolidations: 1,
     });
+  });
+
+  it("preserves legacy subgroup arrays for all formats", async () => {
+    const { seedAction } = await import("./seed");
+
+    mocks.readFileSync.mockReturnValueOnce(JSON.stringify({ subgroup: ["Rock"] }));
+
+    seedAction({ config: "./config.json" });
+
+    expect(mocks.insertValues).toHaveBeenCalledWith([{ format: "*", genre: "Rock" }]);
   });
 });
