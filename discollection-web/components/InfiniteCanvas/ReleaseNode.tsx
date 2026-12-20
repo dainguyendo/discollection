@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Release as ReleaseType } from "@/lib/types";
-import { getReleaseArtist } from "@/lib/utils";
+import { getReleaseArtist, getReleaseOverrideCommand } from "@/lib/utils";
 
 interface ReleaseNodeProps {
   data: {
@@ -34,8 +34,7 @@ function ReleaseNodeComponent({ data }: ReleaseNodeProps) {
   const discogs = new URL(String(id), "https://www.discogs.com/release/").toString();
 
   const handleBadgeClick = async (value: string) => {
-    const quotedValue = JSON.stringify(value);
-    const command = `discollection release-override ${id} ${quotedValue}`;
+    const command = getReleaseOverrideCommand(id, value);
     await navigator.clipboard.writeText(command);
     toast.success(`Copied`, {
       description: <code className="px-2 py-1 rounded text-xs font-mono">{command}</code>,
