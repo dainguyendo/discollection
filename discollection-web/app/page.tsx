@@ -12,6 +12,8 @@ export default function Home() {
   const { collection, set } = useCollectionStore();
   const [isDragging, setIsDragging] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  // Bumped on every successful load so the side panel remounts with its tree collapsed.
+  const [loadCount, setLoadCount] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const loadCollectionFile = async (file: File | null) => {
@@ -28,6 +30,7 @@ export default function Home() {
       const text = await file.text();
       const data = JSON.parse(text);
       set(data);
+      setLoadCount((count) => count + 1);
       toast.success("Collection loaded.");
     } catch {
       toast.error("Invalid JSON file. Please try another export.");
@@ -98,7 +101,7 @@ export default function Home() {
 
   return (
     <div className="flex h-screen w-full font-[family-name:var(--font-inter)]">
-      <SidePanel collection={collection} onUpload={handleUpload} />
+      <SidePanel key={loadCount} collection={collection} onUpload={handleUpload} />
       <main className="relative flex-1 overflow-hidden">
         <InfiniteCanvasFlow data={collection} />
       </main>
