@@ -12,7 +12,7 @@
   "exports": "./dist/bin/index.js",
   "scripts": {
     "build": "tsup",
-    "dev": "tsx src/cli.ts",
+    "dev": "DISCOLLECTION_DB_PATH=\"${DISCOLLECTION_DB_PATH:-../discollection.db}\" tsx src/cli.ts",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
     "format": "oxfmt --check .",
@@ -20,8 +20,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "start": "node dist/bin/index.js",
-    "start:node": "node dist/bin/index.js"
+    "start": "DISCOLLECTION_DB_PATH=\"${DISCOLLECTION_DB_PATH:-../discollection.db}\" node dist/bin/index.js",
+    "start:node": "DISCOLLECTION_DB_PATH=\"${DISCOLLECTION_DB_PATH:-../discollection.db}\" node dist/bin/index.js"
   },
   "dependencies": {
     "cac": "^7.0.0",
