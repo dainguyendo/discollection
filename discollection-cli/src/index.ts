@@ -1,5 +1,6 @@
 import { cac } from "cac";
 
+import { exportConfigAction } from "./commands/export-config";
 import { locateAction } from "./commands/locate";
 import { organizeAction } from "./commands/organize";
 import { releaseOverrideAction } from "./commands/release-override";
@@ -14,6 +15,10 @@ function main() {
     .action(organizeAction);
 
   cli.command("seed").option("--config <path>", "Path to config file").action(seedAction);
+
+  cli
+    .command("export-config <output>", "Write DB overrides and organize config as a seed file")
+    .action(exportConfigAction);
 
   cli.command("sync").action(syncAction);
 
