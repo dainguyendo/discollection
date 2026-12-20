@@ -5,7 +5,8 @@ CLI to sync a Discogs collection into SQLite and generate organized JSON output.
 ## Commands
 
 - `sync`: pull collection data from Discogs into local DB.
-- `seed --config <path>`: store overrides and organize config in DB.
+- `seed --config <path>`: store overrides and organize config in DB. Replaces all existing override and config rows.
+- `export-config <output>`: write the DB's release overrides, `subgroup` and `consolidate` to a JSON file in the same format `seed` reads. Run it before `seed` to keep overrides added with `release-override`.
 - `organize <output> [--config <path>]`: generate organized JSON from DB.
 - `locate [query]`: locate a release in an organized collection. Uses `--collection <path>` for a specific JSON file, otherwise organizes fresh from the database.
 - `release-override <releaseId> <overrideValue>`: add/update one release override row in DB. Override type is inferred: values matching official Discogs genres are saved as `genre`, otherwise as `style`.

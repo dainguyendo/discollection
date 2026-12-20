@@ -51,7 +51,7 @@ interface TreeSectionProps {
 }
 
 function TreeSection({ formatKey, formatData, onFocus }: TreeSectionProps) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   const totalCount = useMemo(() => {
     let n = 0;

@@ -27,6 +27,10 @@ describe("main", () => {
     expect(mocks.command).toHaveBeenCalledWith("organize <output>");
     expect(mocks.command).toHaveBeenCalledWith("seed");
     expect(mocks.command).toHaveBeenCalledWith("sync");
+    expect(mocks.command).toHaveBeenCalledWith(
+      "export-config <output>",
+      "Write DB overrides and organize config as a seed file",
+    );
     expect(mocks.command).toHaveBeenCalledWith("release-override <releaseId> <overrideValue>");
     expect(mocks.help).toHaveBeenCalledTimes(1);
     expect(built).toBe(mocks.cli);
