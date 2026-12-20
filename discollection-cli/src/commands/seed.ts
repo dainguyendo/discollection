@@ -51,7 +51,11 @@ export function seedAction(options: SeedOptions): void {
     });
   }
 
-  const subgroupData = subgroupValues.map((genre) => ({ genre }));
+  const subgroupData = Array.isArray(subgroupValues)
+    ? subgroupValues.map((genre) => ({ format: "*" as const, genre }))
+    : Object.entries(subgroupValues).flatMap(([format, genres]) =>
+        genres.map((genre) => ({ format: format as "12" | "10" | "7", genre })),
+      );
   const consolidationData = Object.entries(consolidations).map(([style, value]) => ({
     style,
     value,

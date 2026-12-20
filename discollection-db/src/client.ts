@@ -113,13 +113,20 @@ export function ensureCollectionSchema(db: DiscollectionDb): void {
   db.run(sql`
     CREATE TABLE IF NOT EXISTS config_subgroups (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
+      format TEXT NOT NULL DEFAULT '*',
       genre TEXT NOT NULL
     )
   `);
 
+  const subgroupColumns = db.all<{ name: string }>(sql`PRAGMA table_info(config_subgroups)`);
+  if (!subgroupColumns.some(({ name }) => name === "format")) {
+    db.run(sql`ALTER TABLE config_subgroups ADD COLUMN format TEXT NOT NULL DEFAULT '*'`);
+  }
+
+  db.run(sql`DROP INDEX IF EXISTS config_subgroups_genre_unique`);
   db.run(sql`
-    CREATE UNIQUE INDEX IF NOT EXISTS config_subgroups_genre_unique
-      ON config_subgroups (genre)
+    CREATE UNIQUE INDEX IF NOT EXISTS config_subgroups_format_genre_unique
+      ON config_subgroups (format, genre)
   `);
 
   db.run(sql`

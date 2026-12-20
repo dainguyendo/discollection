@@ -109,7 +109,7 @@ describe("release utilities", () => {
 
     expect(
       getReleaseGenre(release, 0, {
-        subgroup: [],
+        subgroup: {},
         genre: { 1: "Electronic" },
         style: {},
       }),
@@ -117,7 +117,7 @@ describe("release utilities", () => {
 
     expect(
       getReleaseStyle(release, 0, {
-        subgroup: [],
+        subgroup: {},
         genre: {},
         style: { 1: "Techno" },
       }),
@@ -131,7 +131,7 @@ describe("release utilities", () => {
 
     expect(
       getReleaseStyle(release, 0, {
-        subgroup: [],
+        subgroup: {},
         genre: {},
         style: {},
         consolidate: { "Hard Rock": "Rock" },

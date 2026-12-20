@@ -76,10 +76,16 @@ export const configSubgroups = sqliteTable(
   "config_subgroups",
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
+    format: text("format", { enum: ["12", "10", "7", "*"] })
+      .notNull()
+      .default("*"),
     genre: text("genre").notNull(),
   },
   (table) => ({
-    genreUnique: uniqueIndex("config_subgroups_genre_unique").on(table.genre),
+    formatGenreUnique: uniqueIndex("config_subgroups_format_genre_unique").on(
+      table.format,
+      table.genre,
+    ),
   }),
 );
 

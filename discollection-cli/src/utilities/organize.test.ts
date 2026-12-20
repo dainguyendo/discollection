@@ -40,7 +40,13 @@ vi.mock("discollection-db", () => ({
   schema: mocks.schema,
 }));
 
-function makeRelease(id: number, genre: string, style: string, artist: string): Release {
+function makeRelease(
+  id: number,
+  genre: string,
+  style: string,
+  artist: string,
+  format = "12",
+): Release {
   return {
     id,
     instance_id: id,
@@ -53,7 +59,7 @@ function makeRelease(id: number, genre: string, style: string, artist: string): 
       resource_url: "url",
       thumb: "",
       cover_image: "",
-      formats: [{ qty: "1", descriptions: ["12"], name: "Vinyl" }],
+      formats: [{ qty: "1", descriptions: [format], name: "Vinyl" }],
       labels: [],
       artists: [{ name: artist }],
       genres: [genre],
@@ -97,7 +103,10 @@ describe("organize utilities", () => {
       { id: 1, releaseId: 1, overrideType: "genre", value: "Electronic" },
       { id: 2, releaseId: 100, overrideType: "style", value: "Techno" },
     ]);
-    mocks.rowsByTable.set(mocks.schema.configSubgroups, [{ id: 1, genre: "Rock" }]);
+    mocks.rowsByTable.set(mocks.schema.configSubgroups, [
+      { id: 1, format: "12", genre: "Rock" },
+      { id: 2, format: "*", genre: "Soul" },
+    ]);
     mocks.rowsByTable.set(mocks.schema.configConsolidations, [
       { id: 1, style: "Hard Rock", value: "Rock" },
     ]);
@@ -112,7 +121,11 @@ describe("organize utilities", () => {
       style: { "100": "Techno" },
     });
     expect(data.dbConfig).toEqual({
-      subgroup: ["Rock"],
+      subgroup: {
+        "12": ["Rock", "Soul"],
+        "10": ["Soul"],
+        "7": ["Soul"],
+      },
       consolidate: { "Hard Rock": "Rock" },
     });
   });
@@ -155,5 +168,27 @@ describe("organize utilities", () => {
     });
 
     expect(Array.isArray(library["12"]?.Rock)).toBe(true);
+  });
+
+  it("applies subgroup rules only to the configured format", async () => {
+    const { buildOrganizedLibrary } = await import("./organize");
+
+    const collection = [
+      makeRelease(1, "Rock", "Hard Rock", "ZZ Top", "12"),
+      makeRelease(2, "Rock", "Hard Rock", "AC/DC", "12"),
+      makeRelease(3, "Rock", "Hard Rock", "ZZ Top", "7"),
+      makeRelease(4, "Rock", "Hard Rock", "AC/DC", "7"),
+    ];
+
+    const library = buildOrganizedLibrary(collection, {
+      subgroup: { "12": ["Rock"] },
+      genre: {},
+      style: {},
+    });
+
+    expect(library["12"]?.Rock).toMatchObject({
+      "Hard Rock": expect.any(Array),
+    });
+    expect(Array.isArray(library["7"]?.Rock)).toBe(true);
   });
 });

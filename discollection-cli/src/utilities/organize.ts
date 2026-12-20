@@ -1,7 +1,7 @@
 import { createDb, ensureCollectionSchema, schema } from "discollection-db";
 import groupBy from "lodash/groupBy.js";
 
-import { Configuration, GetReleasesResponse, Release } from "../types";
+import { Configuration, GetReleasesResponse, Release, ReleaseFormat } from "../types";
 import { getReleaseFormat, getReleaseGenre, getReleaseStyle } from "./release";
 import { sortReleaseByArtist } from "./sort";
 
@@ -57,7 +57,19 @@ export function loadOrganizeDataFromDb(): OrganizeDbData {
       style: styleOverrides,
     },
     dbConfig: {
-      subgroup: subgroupRows.map(({ genre }) => genre),
+      subgroup: subgroupRows.reduce<Partial<Record<ReleaseFormat, Array<string>>>>(
+        (subgroups, { format, genre }) => {
+          const formats: Array<ReleaseFormat> = format === "*" ? ["12", "10", "7"] : [format];
+
+          for (const subgroupFormat of formats) {
+            subgroups[subgroupFormat] ??= [];
+            subgroups[subgroupFormat].push(genre);
+          }
+
+          return subgroups;
+        },
+        {},
+      ),
       consolidate: Object.fromEntries(consolidationRows.map(({ style, value }) => [style, value])),
     },
     collection: releases.map((release) => ({
@@ -115,10 +127,14 @@ export function buildOrganizedLibrary(
   const formatGrouping = groupBy(collection, getReleaseFormat);
 
   Object.entries(formatGrouping).forEach(([format, releases]) => {
+    const subgroup = config?.subgroup;
+    const subgroupGenres = Array.isArray(subgroup)
+      ? subgroup
+      : (subgroup?.[format as ReleaseFormat] ?? []);
     const genreGrouping = groupBy(releases, (release) => getReleaseGenre(release, 0, config));
 
     Object.entries(genreGrouping).forEach(([genre, groupedReleases]) => {
-      if (config?.subgroup.includes(genre)) {
+      if (subgroupGenres.includes(genre)) {
         const styleGrouping = groupBy(groupedReleases, (release) =>
           getReleaseStyle(release, 0, config),
         );
