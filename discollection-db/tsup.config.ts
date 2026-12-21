@@ -11,7 +11,9 @@ export default defineConfig({
   platform: "node",
   clean: true,
   sourcemap: true,
-  dts: true,
+  // TypeScript 7 has no compiler API for tsup's dts build, so tsc emits the declarations.
+  dts: false,
+  onSuccess: "tsc -p tsconfig.build.json",
   splitting: false,
   minify: false,
   treeshake: true,

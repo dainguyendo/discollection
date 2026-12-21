@@ -40,7 +40,7 @@
     "@types/node": "^22.20.8",
     "drizzle-kit": "^0.31.11",
     "tsup": "^9.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@11.9.0"
 }
