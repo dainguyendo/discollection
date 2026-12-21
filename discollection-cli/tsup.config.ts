@@ -6,7 +6,7 @@ export default defineConfig({
   },
   outDir: "dist/bin",
   format: ["esm"],
-  target: "node22",
+  target: "node26",
   platform: "node",
 
   // CLI-specific
