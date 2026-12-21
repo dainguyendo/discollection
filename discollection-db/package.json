@@ -31,15 +31,15 @@
     "format:fix": "oxfmt ."
   },
   "dependencies": {
-    "better-sqlite3": "^11.7.2",
-    "drizzle-orm": "^0.39.1"
+    "better-sqlite3": "^11.10.0",
+    "drizzle-orm": "^0.39.3"
   },
   "devDependencies": {
-    "@tsconfig/node20": "^20.1.4",
-    "@types/better-sqlite3": "^7.6.12",
-    "@types/node": "^22.0.0",
-    "drizzle-kit": "^0.30.4",
-    "tsup": "^8.2.4",
+    "@tsconfig/node20": "^20.1.11",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.20.8",
+    "drizzle-kit": "^0.30.6",
+    "tsup": "^8.5.1",
     "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@11.9.0"
