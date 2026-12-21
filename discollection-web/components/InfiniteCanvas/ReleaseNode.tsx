@@ -19,6 +19,18 @@ interface ReleaseNodeProps {
   };
 }
 
+// Seeded so each release keeps the same icon layout across renders.
+function seededRandom(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function ReleaseNodeComponent({ data }: ReleaseNodeProps) {
   if (data.type !== "release" || !data.release) {
     return <div>Invalid node</div>;
@@ -55,6 +67,15 @@ function ReleaseNodeComponent({ data }: ReleaseNodeProps) {
 
   const { color1, color2 } = getGradientColors();
 
+  const random = seededRandom(id);
+  const iconStyles = Array.from({ length: 6 }, () => ({
+    top: `${random() * 100}%`,
+    left: `${random() * 100}%`,
+    width: `${random() * 40 + 20}px`,
+    height: `${random() * 40 + 20}px`,
+    transform: `rotate(${random() * 360}deg)`,
+  }));
+
   return (
     <>
       <Card className="w-80 h-80 flex flex-col relative overflow-hidden group shadow-lg hover:shadow-xl transition-shadow bg-black/20 backdrop-blur-md border-white/10">
@@ -69,18 +90,8 @@ function ReleaseNodeComponent({ data }: ReleaseNodeProps) {
               }}
             >
               <div className="absolute inset-0 opacity-10">
-                {[...Array(6)].map((_, i) => (
-                  <Music
-                    key={i}
-                    className="absolute text-white opacity-30"
-                    style={{
-                      top: `${Math.random() * 100}%`,
-                      left: `${Math.random() * 100}%`,
-                      width: `${Math.random() * 40 + 20}px`,
-                      height: `${Math.random() * 40 + 20}px`,
-                      transform: `rotate(${Math.random() * 360}deg)`,
-                    }}
-                  />
+                {iconStyles.map((style, i) => (
+                  <Music key={i} className="absolute text-white opacity-30" style={style} />
                 ))}
               </div>
               <div className="flex flex-col items-center justify-center text-white">

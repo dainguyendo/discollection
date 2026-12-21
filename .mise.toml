@@ -1,6 +1,6 @@
 [tools]
-node = "22.22.0"
-pnpm = "9.6.0"
+node = "22.24.0"
+pnpm = "11.9.0"
 
 # Voice locate dependencies (macOS)
 # Homebrew packages use latest; tested versions noted below

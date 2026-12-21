@@ -10,7 +10,7 @@ interface ContainerNodeProps {
 }
 
 const LEVEL_STYLES: Record<string, string> = {
-  format: "bg-white/[0.03] border-white/[0.08]",
+  format: "bg-white/3 border-white/8",
   section: "bg-white/[0.07] border-white/[0.14]",
 };
 

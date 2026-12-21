@@ -30,7 +30,7 @@ function TreeRow({ label, nodeId, count, depth = 0, onFocus }: TreeRowProps) {
       type="button"
       className={cn(
         "flex w-full items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs transition-colors",
-        "text-white/50 hover:bg-white/[0.06] hover:text-white/80",
+        "text-white/50 hover:bg-white/6 hover:text-white/80",
         depth === 0 && "font-semibold text-white/65",
       )}
       style={{ paddingLeft: `${8 + depth * 12}px` }}
@@ -67,7 +67,7 @@ function TreeSection({ formatKey, formatData, onFocus }: TreeSectionProps) {
       <Collapsible.Trigger asChild>
         <button
           type="button"
-          className="flex w-full items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-xs font-semibold text-white/70 hover:bg-white/[0.06] hover:text-white/90 transition-colors"
+          className="flex w-full items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-xs font-semibold text-white/70 hover:bg-white/6 hover:text-white/90 transition-colors"
           onClick={(e) => {
             e.stopPropagation();
           }}
@@ -195,7 +195,7 @@ function IconButton({
         <button
           type="button"
           onClick={onClick}
-          className="flex h-8 w-8 items-center justify-center rounded-md text-white/50 transition-colors hover:bg-white/[0.08] hover:text-white/80"
+          className="flex h-8 w-8 items-center justify-center rounded-md text-white/50 transition-colors hover:bg-white/8 hover:text-white/80"
         >
           {children}
         </button>
@@ -317,7 +317,7 @@ export function SidePanel({ collection, onUpload }: SidePanelProps) {
 
   return (
     <Tooltip.Provider delayDuration={400}>
-      <aside className="relative z-10 flex h-screen w-56 flex-col border-r border-white/[0.08] bg-white/[0.04] backdrop-blur-md">
+      <aside className="relative z-10 flex h-screen w-56 flex-col border-r border-white/8 bg-white/4 backdrop-blur-md">
         {/* Header */}
         <div className="px-3 py-4">
           <p className="font-mono text-sm font-bold tracking-tight text-white/80">discollection</p>
@@ -327,13 +327,13 @@ export function SidePanel({ collection, onUpload }: SidePanelProps) {
 
         {/* Search */}
         <div className="px-3 py-2">
-          <div className="flex items-center gap-1 rounded-md border border-white/[0.1] bg-white/[0.04] px-2 focus-within:border-white/[0.2] focus-within:bg-white/[0.07] transition-colors">
+          <div className="flex items-center gap-1 rounded-md border border-white/10 bg-white/4 px-2 focus-within:border-white/20 focus-within:bg-white/[0.07] transition-colors">
             <input
               ref={searchInputRef}
               type="text"
               placeholder="Search releases…"
               value={searchTerm}
-              className="flex-1 bg-transparent py-1.5 text-xs text-white/80 placeholder-white/30 outline-none"
+              className="flex-1 bg-transparent py-1.5 text-xs text-white/80 placeholder-white/30 outline-hidden"
               onChange={(e) => {
                 setSearchTerm(e.target.value);
               }}
@@ -368,7 +368,7 @@ export function SidePanel({ collection, onUpload }: SidePanelProps) {
                     type="button"
                     aria-label="Previous match"
                     onClick={() => focusMatchAt(activeMatchIndex - 1)}
-                    className="rounded p-0.5 text-white/45 transition-colors hover:bg-white/[0.08] hover:text-white/80"
+                    className="rounded p-0.5 text-white/45 transition-colors hover:bg-white/8 hover:text-white/80"
                   >
                     <ChevronLeft className="h-3 w-3" />
                   </button>
@@ -376,7 +376,7 @@ export function SidePanel({ collection, onUpload }: SidePanelProps) {
                     type="button"
                     aria-label="Next match"
                     onClick={() => focusMatchAt(activeMatchIndex + 1)}
-                    className="rounded p-0.5 text-white/45 transition-colors hover:bg-white/[0.08] hover:text-white/80"
+                    className="rounded p-0.5 text-white/45 transition-colors hover:bg-white/8 hover:text-white/80"
                   >
                     <ChevronRight className="h-3 w-3" />
                   </button>

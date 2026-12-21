@@ -31,16 +31,16 @@
     "format:fix": "oxfmt ."
   },
   "dependencies": {
-    "better-sqlite3": "^11.7.2",
-    "drizzle-orm": "^0.39.1"
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4"
   },
   "devDependencies": {
-    "@tsconfig/node20": "^20.1.4",
-    "@types/better-sqlite3": "^7.6.12",
-    "@types/node": "^22.0.0",
-    "drizzle-kit": "^0.30.4",
-    "tsup": "^8.2.4",
-    "typescript": "^6.0.3"
+    "@tsconfig/node22": "^22.0.8",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.8",
+    "drizzle-kit": "^0.31.11",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@11.9.0"
 }

@@ -10,7 +10,7 @@ const userAgent = `${user}_${folder}_app`;
 const api = ky.extend({
   hooks: {
     beforeRequest: [
-      (request) => {
+      ({ request }) => {
         const token = process.env["DISCOGS_PERSONAL_ACCESS_TOKEN"] || "";
 
         request.headers.set("User-Agent", userAgent);
@@ -52,7 +52,7 @@ export async function list(): Promise<GetReleasesResponse["releases"]> {
 
     logger.info("Finished processing", { total: releases.length });
   } catch (error) {
-    logger.error(error);
+    logger.error("Failed to fetch collection", error);
   }
 
   return releases;
