@@ -20,6 +20,6 @@
     "target": "ES2022"
   },
   "exclude": ["dist", "bundle", "node_modules"],
-  "extends": "@tsconfig/node22/tsconfig.json",
+  "extends": "@tsconfig/node26/tsconfig.json",
   "include": ["src"]
 }

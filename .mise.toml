@@ -1,5 +1,5 @@
 [tools]
-node = "22.24.0"
+node = "26.15.1"
 pnpm = "11.9.0"
 
 # Voice locate dependencies (macOS)

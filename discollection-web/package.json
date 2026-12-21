@@ -44,12 +44,15 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/dagre": "^0.7.54",
-    "@types/node": "^20.19.43",
+    "@types/node": "^26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": "26.x"
   },
   "packageManager": "pnpm@11.9.0"
 }
