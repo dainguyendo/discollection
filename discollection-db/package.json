@@ -35,11 +35,11 @@
     "drizzle-orm": "^0.39.3"
   },
   "devDependencies": {
-    "@tsconfig/node20": "^20.1.11",
+    "@tsconfig/node22": "^22.0.8",
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^22.20.8",
     "drizzle-kit": "^0.30.6",
-    "tsup": "^8.5.1",
+    "tsup": "^9.0.0",
     "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@11.9.0"

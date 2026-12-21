@@ -70,6 +70,6 @@ describe("api.list", () => {
     const result = await list();
 
     expect(result).toEqual([]);
-    expect(logger.error).toHaveBeenCalledWith(failure);
+    expect(logger.error).toHaveBeenCalledWith("Failed to fetch collection", failure);
   });
 });
