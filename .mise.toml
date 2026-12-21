@@ -2,12 +2,9 @@
 node = "26.15.1"
 pnpm = "11.9.0"
 
-# Voice locate dependencies (macOS)
-# Homebrew packages use latest; tested versions noted below
-# ffmpeg tested: 8.0.1
-# whisper-cpp tested: 1.8.4
-"brew:ffmpeg" = "latest"
-"brew:whisper-cpp" = "latest"
+# Voice locate dependencies. Voice capture uses AVFoundation, so it only runs on macOS.
+"conda:ffmpeg" = { version = "9.1.0", os = ["macos"] }
+"conda:whisper.cpp" = { version = "1.9.3", os = ["macos"] }
 
 [env]
 # Uncomment to set default DB path

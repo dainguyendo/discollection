@@ -41,11 +41,13 @@ Voice capture mode requires local voice dependencies. Text queries can run witho
 
 ### Using mise (recommended)
 
-From the repo root, mise installs all dependencies including ffmpeg and whisper-cpp:
+From the repo root, mise installs ffmpeg and whisper.cpp on macOS. The mise packages do not include the model download script, so download the model directly:
 
 ```bash
 mise install
-whisper-download-ggml-model base.en
+mkdir -p ~/Library/Caches/whisper
+curl -L -o ~/Library/Caches/whisper/ggml-base.en.bin \
+  https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
 ```
 
 ### Manual installation

@@ -28,7 +28,7 @@ curl https://mise.run | sh
 mise install
 ```
 
-This installs Node.js, pnpm, and voice dependencies (ffmpeg, whisper-cpp) at the pinned versions.
+This installs Node.js and pnpm at the pinned versions. On macOS it also installs the voice dependencies (ffmpeg and whisper.cpp).
 
 ### Build
 
