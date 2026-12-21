@@ -100,7 +100,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex h-screen w-full font-[family-name:var(--font-inter)]">
+    <div className="flex h-screen w-full font-(family-name:--font-inter)">
       <SidePanel key={loadCount} collection={collection} onUpload={handleUpload} />
       <main className="relative flex-1 overflow-hidden">
         <InfiniteCanvasFlow data={collection} />
